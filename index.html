@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MarselStore — Mini E‑Commerce</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>MarselStore</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>📦 Katalog Produk</h2>
+
+          </div>
+
+        </div>
+
+        <div class="controls">
+          <input type="search" id="search" placeholder="🔍 Cari produk..." />
+          <select id="sort">
+            <option value="newest">⏰ Terbaru</option>
+            <option value="price-asc">💰 Harga: Rendah → Tinggi</option>
+            <option value="price-desc">💎 Harga: Tinggi → Rendah</option>
+          </select>
+          <button id="clearStorage" class="btn btn-reset">🗑️ Reset</button>
+        </div>
+
+        <div id="products" class="products"></div>
+        
+        <footer>
+         <code>marselstore_products</code>
+        </footer>
+      </section>
+
+      <aside class="card">
+        <h2 style="margin-bottom:16px">✏️ Form Produk</h2>
+        <form id="productForm">
+          <input type="hidden" id="productId" />
+
+          <div class="form-group">
+            <label for="title">Nama Produk</label>
+            <input id="title" type="text" placeholder="Masukkan nama produk" required />
+          </div>
+
+          <div class="form-group">
+            <label for="price">Harga (Rp)</label>
+            <input id="price" type="number" min="0" step="1000" placeholder="0" required />
+          </div>
+
+          <div class="form-group">
+            <label for="image">URL Gambar</label>
+            <input id="image" type="text" placeholder="https://example.com/image.jpg" required />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Deskripsi</label>
+            <textarea id="description" placeholder="Deskripsi produk..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" style="flex:1">💾 Simpan</button>
+            <button type="button" id="resetForm" class="btn btn-secondary">🔄 Bersihkan</button>
+          </div>
+
+          <div id="formMsg" style="display:none" class="form-msg"></div>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
